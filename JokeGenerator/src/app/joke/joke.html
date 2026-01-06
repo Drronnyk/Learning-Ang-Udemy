@@ -1,0 +1,20 @@
+<div class="joke-container">
+    <h2> Random Joke Generator </h2>
+    <button (click)="fetchJoke()">Get a random joke</button>
+    
+    @if (isLoading) {
+        <div class="loading">Loading...</div>
+    }
+@if (errorMessage) {
+    <div class="error">
+        {{errorMessage}}
+    </div>
+
+}
+@if (jokeSetup && !isLoading && !errorMessage) {
+    <div>
+     <p> <strong>Setup:</strong> {{jokeSetup}}</p>
+    <p> <strong>Punchline:</strong> {{jokePunchline}}</p>
+    </div>
+}
+</div>
